@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МЕТИТА. Священный путь — Египет, 4–9 апреля 2027 (27 слайдов)</title>
+  <link rel="preload" as="image" href="assets/image4.webp" fetchpriority="high" />
+  <link href="assets/fonts/fonts.css" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       METITA 2026 — UNIFIED EDITORIAL DESIGN SYSTEM (27 SLIDES)
+       Families: Manrope (strictly upright) + IBM Plex Mono (indices)
+       Surfaces: Nocturnal Obsidian (#0A090C) <-> Archival Limestone (#EFEAE0)
+       Sales Priority: Prominent Konstantin Sarkisyan + Mobile-legible dates & places
+       ============================================================ */
+    :root {
+      --outer-bg: #060507;
+      --obsidian: #0A090C;
+      --obsidian-card: #121016;
+      --limestone: #EFEAE0;
+      --limestone-deep: #E5DDD0;
+
+      --ink-dark-bg: #F3EEE6;
+      --ink-dark-bg-2: #C2BAB0;
+      --ink-dark-bg-3: #867E73;
+
+      --ink-light-bg: #131110;
+      --ink-light-bg-2: #4A443D;
+      --ink-light-bg-3: #7E766B;
+
+      --gold: #D7B67C;
+      --gold-bright: #EED7AC;
+      --bronze: #8A6B38;
+      --bronze-deep: #6E5328;
+
+      --rule-dark: rgba(215, 182, 124, 0.28);
+      --rule-dark-soft: rgba(243, 238, 230, 0.14);
+      --rule-light: rgba(19, 17, 16, 0.16);
+      --rule-light-strong: rgba(19, 17, 16, 0.85);
+      --rule-bronze: rgba(138, 107, 56, 0.36);
+
+      --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --slide-w: 1600px;
+      --slide-h: 900px;
+      --pad-x: 80px;
+      --pad-y: 50px;
+      --slide-duration: 450ms;
+      --slide-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-style: normal !important;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--outer-bg);
+      color: var(--ink-dark-bg);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ============================================================
+       STAGE & RESPONSIVE 16:9 SCALING
+       ============================================================ */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+      overflow: hidden;
+      background: var(--outer-bg);
+    }
+
+    .stage-frame {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: var(--visible-slide-width, min(100%, 1200px));
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .stage-wrapper {
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(215, 182, 124, 0.14);
+      background: var(--obsidian);
+      overflow: hidden;
+    }
+    body:not(.overview-mode) .stage-wrapper { touch-action: pan-y pinch-zoom; }
+
+    /* Overview mode */
+    body.overview-mode {
+      overflow-y: auto;
+      overflow-x: hidden;
+      user-select: text;
+    }
+    body.overview-mode .viewport {
+      position: relative;
+      inset: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      padding: 40px 28px 110px;
+      min-height: 100vh;
+      overflow: visible;
+    }
+    body.overview-mode .stage-frame,
+    body.overview-mode .stage-wrapper { display: contents; }
+    body.overview-mode .slide-slot {
+      position: relative;
+      flex: 0 0 auto;
+      overflow: hidden;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(215, 182, 124, 0.16);
+    }
+    body.overview-mode .slide {
+      position: relative !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    /* ============================================================
+       SLIDE BASE + SURFACES
+       ============================================================ */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--slide-duration) var(--slide-easing);
+    }
+    .slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    .theme-dark {
+      background: var(--obsidian);
+      color: var(--ink-dark-bg);
+    }
+    .theme-light {
+      background: var(--limestone);
+      color: var(--ink-light-bg);
+    }
+
+    .slide-pad {
+      position: relative;
+      z-index: 6;
+      height: 100%;
+      padding: var(--pad-y) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ============================================================
+       SHARED ARCHITECTURAL COMPONENTS (MOBILE-LEGIBLE SIZING)
+       ============================================================ */
+    .sys-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .sys-topbar .mid { text-align: center; }
+    .sys-topbar .end { text-align: right; }
+
+    .theme-dark .sys-topbar { color: rgba(243, 238, 230, 0.62); }
+    .theme-dark .sys-topbar .mid { color: var(--gold-bright); }
+    .theme-dark .sys-topbar .end { color: var(--gold); }
+
+    .theme-light .sys-topbar { color: var(--ink-light-bg-3); }
+    .theme-light .sys-topbar .mid { color: var(--ink-light-bg); }
+    .theme-light .sys-topbar .end { color: var(--bronze); }
+
+    /* High-visibility mobile-legible Date + Location pill */
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .theme-dark .date-badge {
+      color: var(--obsidian);
+      background: var(--gold-bright);
+    }
+    .theme-light .date-badge {
+      color: var(--limestone);
+      background: var(--ink-light-bg);
+    }
+    .date-badge-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 22px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .theme-dark .date-badge-outline {
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      background: rgba(10, 9, 12, 0.68);
+    }
+    .theme-light .date-badge-outline {
+      color: var(--ink-light-bg);
+      border: 1.5px solid var(--ink-light-bg);
+    }
+
+    /* Full-bleed atmospheric background helper */
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      z-index: 1;
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Clean architectural portrait placeholder (for easy 1-line photo swap) */
+    .portrait-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      overflow: hidden;
+    }
+    .theme-light .portrait-slot {
+      background: #E2DACB;
+      border: 1px solid rgba(19, 17, 16, 0.18);
+      color: var(--ink-light-bg-2);
+    }
+    .theme-dark .portrait-slot {
+      background: #141218;
+      border: 1px solid rgba(215, 182, 124, 0.28);
+      color: var(--ink-dark-bg-2);
+    }
+    .portrait-slot::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed currentColor;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .portrait-cross {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .portrait-initials {
+      font-size: 72px;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      opacity: 0.26;
+      line-height: 1;
+    }
+    .portrait-hint {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+    .portrait-top-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .portrait-bottom-tag {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .theme-dark .portrait-bottom-tag { color: var(--gold-bright); }
+    .theme-light .portrait-bottom-tag { color: var(--bronze); }
+
+    /* Editable price/terms field tag */
+    .edit-slot {
+      display: inline-block;
+      padding: 2px 12px;
+      border-bottom: 2px dashed var(--bronze);
+      font-weight: 600;
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+    }
+    .edit-slot-dark {
+      display: inline-block;
+      padding: 2px 14px;
+      border-bottom: 2px dashed var(--gold-bright);
+      font-weight: 600;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Header Band (Limestone & Dark architectural pattern) */
+    .band-header {
+      margin-top: 22px;
+      padding-bottom: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .theme-light .band-header { border-bottom: 1.5px solid var(--rule-light-strong); }
+    .theme-dark .band-header { border-bottom: 1px solid var(--rule-dark); }
+
+    .h-display {
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+    .h-display .hook {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 48px;
+    }
+    .theme-light .h-display .hook { color: var(--bronze); }
+    .theme-dark .h-display .hook { color: var(--gold-bright); }
+
+    /* ============================================================
+       SLIDE 01 — MONUMENTAL COVER (ENHANCED SARKISYAN + DATE)
+       ============================================================ */
+    .s01-bg {
+      background-image: url('assets/image4.webp');
+      background-position: 50% 82%;
+      filter: contrast(1.06) brightness(0.80) saturate(0.88);
+    }
+    .s01-scrim {
+      background: linear-gradient(180deg,
+        rgba(10, 9, 12, 0.90) 0%,
+        rgba(10, 9, 12, 0.58) 36%,
+        rgba(10, 9, 12, 0.22) 62%,
+        rgba(10, 9, 12, 0.84) 86%,
+        rgba(10, 9, 12, 0.96) 100%);
+    }
+    .s01-center {
+      text-align: center;
+      margin-top: -58px;
+    }
+    .s01-author-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+    }
+    .s01-author-top::before, .s01-author-top::after {
+      content: '';
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .s01-title {
+      font-size: 148px;
+      font-weight: 200;
+      line-height: 0.90;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg);
+    }
+    .s01-sub-band {
+      margin: 26px auto 0;
+      max-width: 960px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s01-sub-primary {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .s01-sub-secondary {
+      font-size: 21px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg);
+    }
+    .s01-bottom {
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-dark-soft);
+      display: grid;
+      grid-template-columns: 1.1fr 1.15fr auto;
+      align-items: center;
+      gap: 28px;
+    }
+    .s01-meta-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .s01-meta-v {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink-dark-bg);
+    }
+    .s01-meta-v strong {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+    .s01-meta-v .sep { color: var(--gold); margin: 0 10px; }
+
+    /* ============================================================
+       SLIDE 02 — PURE TYPOGRAPHIC MANIFESTO (LIMESTONE)
+       ============================================================ */
+    .s02-manifesto {
+      margin-top: 24px;
+      padding-top: 28px;
+      border-top: 1.5px solid var(--rule-light-strong);
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .s02-side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 6px;
+    }
+    .s02-side-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light-bg);
+    }
+    .s02-statement {
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+    }
+    .s02-statement .hook {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 46px;
+      color: var(--bronze);
+    }
+    .s02-statement .hook-dark {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 46px;
+      color: var(--ink-light-bg);
+    }
+    .s02-second-beat {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 330px 1fr auto;
+      gap: 52px;
+      align-items: center;
+    }
+    .s02-invitation {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      max-width: 720px;
+    }
+    .s02-invitation .name-hero {
+      font-weight: 700;
+      color: var(--ink-light-bg);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .s02-invitation .hook-inline {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 22px;
+      color: var(--bronze);
+      margin-right: 6px;
+    }
+    .s02-metrics {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .s02-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      padding-right: 30px;
+    }
+    .s02-metric:not(:first-child) {
+      padding-left: 40px;
+      border-left: 1px solid var(--rule-light);
+    }
+    .s02-num {
+      font-size: 88px;
+      font-weight: 200;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .s02-metric-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      display: block;
+    }
+    .s02-metric-sub {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-light-bg);
+      display: block;
+    }
+
+    /* ============================================================
+       SLIDE 03 — FULL-BLEED CHIAROSCURO PHILOSOPHY
+       ============================================================ */
+    .s03-bg {
+      left: -36px;
+      right: auto;
+      width: 1080px;
+      background-image: url('assets/image52.webp');
+      background-position: 45% 24%;
+      filter: contrast(1.06) brightness(0.90);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0,0,0,0.40) 74%, transparent 96%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0,0,0,0.40) 74%, transparent 96%);
+    }
+    .s03-scrim {
+      background:
+        linear-gradient(180deg, rgba(10, 9, 12, 0.78) 0%, transparent 18%, transparent 55%, rgba(10, 9, 12, 0.92) 78%, #0A090C 100%),
+        linear-gradient(90deg, rgba(10, 9, 12, 0.14) 0%, rgba(10, 9, 12, 0.36) 44%, rgba(10, 9, 12, 0.96) 65%, #0A090C 100%);
+    }
+    .s03-upper {
+      display: grid;
+      grid-template-columns: 1fr 750px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    .s03-epigraph { max-width: 300px; padding-top: 6px; }
+    .s03-ep-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .s03-ep-text {
+      font-size: 16.5px;
+      font-weight: 300;
+      line-height: 1.52;
+      color: rgba(243, 238, 230, 0.88);
+    }
+    .s03-title {
+      font-size: 62px;
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+    .s03-title .caps-hook {
+      display: block;
+      font-size: 54px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-top: 6px;
+    }
+    .s03-lead {
+      margin-top: 22px;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-dark-bg-2);
+      max-width: 650px;
+    }
+    .s03-thesis {
+      margin-top: 22px;
+      padding-left: 22px;
+      border-left: 2.5px solid var(--gold);
+      font-size: 25px;
+      font-weight: 300;
+      line-height: 1.34;
+      color: var(--ink-dark-bg);
+      max-width: 670px;
+    }
+    .s03-thesis strong { font-weight: 600; color: var(--gold-bright); }
+    .s03-bottom-strip {
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr 1.3fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .s03-q-col:not(:first-child) {
+      padding-left: 26px;
+      border-left: 1px solid var(--rule-dark-soft);
+    }
+    .s03-q-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .s03-q-body {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--ink-dark-bg);
+    }
+    .s03-q-col.is-destination .s03-q-num {
+      font-family: var(--font-main);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+    }
+    .s03-q-col.is-destination .s03-q-body {
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SLIDE 04 — 3D BOOK OBJECT ON LIMESTONE
+       ============================================================ */
+    .slide-04 {
+      background: radial-gradient(circle 600px at 25% 56%, #F6F1E9 0%, var(--limestone) 62%, var(--limestone-deep) 100%);
+    }
+    .s04-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 500px 1fr;
+      gap: 64px;
+      padding-top: 34px;
+      min-height: 0;
+    }
+    .s04-pedestal {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .s04-cross {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: rgba(138, 107, 56, 0.45);
+    }
+    .s04-cross.tl { top: 4px; left: 16px; }
+    .s04-cross.tr { top: 4px; right: 16px; }
+    .s04-cross.bl { bottom: 4px; left: 16px; }
+    .s04-cross.br { bottom: 4px; right: 16px; }
+    .book-scene { position: relative; z-index: 4; perspective: 1700px; margin-top: -10px; margin-left: 16px; }
+    .book-3d {
+      position: relative;
+      width: 316px;
+      height: 462px;
+      transform-style: preserve-3d;
+      transform: rotateY(22deg) rotateX(3deg);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-scene:hover .book-3d { transform: rotateY(10deg) rotateX(1.5deg) translateY(-4px); }
+    .book-front {
+      position: absolute;
+      inset: 0;
+      background: url('assets/book_front.webp') center / cover no-repeat;
+      transform: translateZ(30px);
+      backface-visibility: hidden;
+      border-radius: 2px 5px 5px 2px;
+      box-shadow: inset 6px 0 12px rgba(0,0,0,0.4), inset 1px 0 0 rgba(238,215,172,0.35), -12px 12px 30px rgba(19,17,16,0.22);
+    }
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: -30px;
+      width: 60px;
+      height: 462px;
+      background: url('assets/book_spine.webp') center / 100% 100% no-repeat;
+      transform: rotateY(-90deg);
+      backface-visibility: hidden;
+      border-radius: 3px 0 0 3px;
+      box-shadow: inset -6px 0 14px rgba(0,0,0,0.55);
+    }
+    .book-floor-shadow {
+      width: 330px;
+      height: 24px;
+      margin-top: 18px;
+      margin-left: 16px;
+      background: radial-gradient(ellipse at center, rgba(19,17,16,0.34) 0%, rgba(19,17,16,0.10) 48%, transparent 74%);
+      filter: blur(8px);
+    }
+    .s04-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 8px;
+    }
+    .s04-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 42px;
+    }
+    .s04-lead-block {
+      grid-column: 1 / -1;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.44;
+      letter-spacing: -0.015em;
+    }
+    .s04-lead-block strong {
+      font-weight: 700;
+      color: var(--bronze-deep);
+    }
+    .s04-para {
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-light-bg-2);
+    }
+    .s04-para-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 10px;
+    }
+    .s04-quote {
+      padding-top: 26px;
+      border-top: 1.5px solid var(--rule-bronze);
+    }
+    .s04-quote-text {
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .s04-quote-text strong { font-weight: 600; color: var(--bronze); }
+    .s04-quote-meta {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-bg);
+    }
+
+    /* ============================================================
+       SLIDE 05 — FIRST CHAPTER BEYOND THE BOOK (PURE TYPE, DARK)
+       ============================================================ */
+    .s05-main {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 64px;
+      align-items: end;
+      margin: auto 0;
+    }
+    .s05-hero {
+      font-size: 62px;
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s05-hero .hook {
+      color: var(--gold-bright);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 52px;
+      letter-spacing: 0.04em;
+    }
+    .s05-side {
+      padding-left: 36px;
+      border-left: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s05-side p {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.52;
+      color: var(--ink-dark-bg-2);
+    }
+    .s05-side p strong { color: var(--gold-bright); font-weight: 600; }
+    .s05-foot {
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .s05-quote {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink-dark-bg-2);
+      max-width: 820px;
+    }
+    .s05-quote span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       SLIDE 06 & 21 — MONUMENTAL TYPOGRAPHIC PAUSE (DARK)
+       ============================================================ */
+    .pause-center {
+      margin: auto 0;
+      padding: 44px 0;
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .pause-display {
+      font-size: 74px;
+      font-weight: 200;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg);
+    }
+    .pause-display .gold-line {
+      display: block;
+      margin-top: 18px;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+    .pause-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .pause-sub {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink-dark-bg-2);
+      max-width: 840px;
+      line-height: 1.45;
+    }
+    .pause-sub strong { color: var(--gold-bright); font-weight: 600; }
+
+    /* ============================================================
+       SLIDE 07 — TWO EXPERTS (LIMESTONE, SARKISYAN PROMINENT)
+       ============================================================ */
+    .s07-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      padding-top: 28px;
+      min-height: 0;
+    }
+    .s07-card {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+    .s07-card.is-lead {
+      padding-right: 40px;
+      border-right: 1px solid var(--rule-light);
+    }
+    .s07-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    .s07-role-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .s07-name {
+      margin-top: 12px;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .s07-card.is-lead .s07-name {
+      font-size: 44px;
+      color: var(--ink-light-bg);
+    }
+    .s07-subtitle {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--bronze-deep);
+    }
+    .s07-desc {
+      margin-top: 16px;
+      font-size: 18px;
+      line-height: 1.54;
+      color: var(--ink-light-bg-2);
+    }
+    .s07-lead-line {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-light);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-light-bg);
+    }
+    .s07-bottom {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--rule-light-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .s07-synth {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-light-bg);
+      max-width: 1020px;
+    }
+
+    /* ============================================================
+       SLIDE 08 & 09 — INDIVIDUAL EXPERT HERO SLIDES
+       ============================================================ */
+    .expert-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 64px;
+      padding-top: 28px;
+      min-height: 0;
+    }
+    .expert-grid.reversed {
+      grid-template-columns: 1fr 440px;
+    }
+    .expert-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .expert-name-hero {
+      font-size: 68px;
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .theme-dark .expert-name-hero { color: var(--gold-bright); }
+    .theme-light .expert-name-hero { color: var(--ink-light-bg); }
+    .expert-sub-hero {
+      margin-top: 14px;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+    .expert-list {
+      margin-top: 24px;
+      border-top: 1px solid var(--rule-dark-soft);
+    }
+    .theme-light .expert-list { border-top: 1px solid var(--rule-light); }
+    .expert-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-dark-soft);
+      align-items: baseline;
+    }
+    .theme-light .expert-row { border-bottom: 1px solid var(--rule-light); }
+    .expert-row-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .theme-light .expert-row-num { color: var(--bronze); }
+    .expert-row-txt {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.44;
+    }
+    .expert-quote {
+      margin-top: 22px;
+      padding: 18px 0 0 22px;
+      border-left: 2.5px solid var(--gold);
+      font-size: 19px;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--ink-dark-bg-2);
+    }
+    .theme-light .expert-quote {
+      border-left-color: var(--bronze);
+      color: var(--ink-light-bg-2);
+    }
+    .expert-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .theme-light .expert-quote cite { color: var(--bronze); }
+
+    /* ============================================================
+       SLIDE 10 — TWO EPOCHS (DAY / EVENING ARCHITECTURAL DIPTYCH)
+       ============================================================ */
+    .s10-diptych {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 28px;
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .s10-half {
+      padding: 44px 48px 40px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s10-half:last-child {
+      padding: 44px 0 40px 56px;
+      border-left: 1px solid var(--rule-dark);
+    }
+    .s10-time {
+      font-size: 76px;
+      font-weight: 200;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 0.9;
+      color: var(--gold-bright);
+    }
+    .s10-copy {
+      margin-top: 28px;
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.38;
+      color: var(--ink-dark-bg);
+    }
+    .s10-expert-line {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-dark-soft);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .s10-expert-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--ink-dark-bg-3);
+      margin-bottom: 6px;
+    }
+
+    /* ============================================================
+       SLIDE 11 — EGYPT BEYOND THE RUSH (FULL-BLEED NILE)
+       ============================================================ */
+    .s11-bg {
+      background-image: url('assets/image8.webp');
+      background-position: 50% 42%;
+      filter: contrast(1.06) brightness(0.76) saturate(0.92);
+    }
+    .s11-scrim {
+      background:
+        linear-gradient(90deg, rgba(10, 9, 12, 0.94) 0%, rgba(10, 9, 12, 0.80) 48%, rgba(10, 9, 12, 0.28) 82%, rgba(10, 9, 12, 0.45) 100%),
+        linear-gradient(180deg, rgba(10, 9, 12, 0.72) 0%, transparent 20%, transparent 72%, rgba(10, 9, 12, 0.92) 100%);
+    }
+    .s11-main {
+      max-width: 820px;
+      margin: auto 0;
+    }
+    .s11-triad {
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-dark);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    .s11-triad-item {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .s11-triad-item:not(:first-child) {
+      padding-left: 32px;
+      border-left: 1px solid var(--rule-dark-soft);
+    }
+
+    /* ============================================================
+       CHAPTER / ROUTE SLIDES (12–18) — HUGE MOBILE-LEGIBLE DATE+PLACE
+       ============================================================ */
+    .route-date-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 20px;
+    }
+    .theme-dark .route-date-bar { border-bottom: 1px solid var(--rule-dark); }
+    .theme-light .route-date-bar { border-bottom: 1.5px solid var(--rule-light-strong); }
+
+    .route-date-huge {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+    }
+    .route-day-num {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .theme-dark .route-day-num { color: var(--gold-bright); }
+    .theme-light .route-day-num { color: var(--bronze); }
+
+    .route-location-huge {
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .route-chapter-tag {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+    }
+    .theme-dark .route-chapter-tag {
+      border: 1px solid var(--rule-dark);
+      color: var(--gold-bright);
+    }
+    .theme-light .route-chapter-tag {
+      border: 1px solid var(--rule-light-strong);
+      color: var(--ink-light-bg);
+    }
+
+    .chapter-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 64px;
+      padding-top: 32px;
+      align-items: start;
+    }
+    .chapter-title {
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+    }
+    .chapter-title strong {
+      display: block;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 48px;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+    .theme-dark .chapter-title strong { color: var(--gold-bright); }
+    .theme-light .chapter-title strong { color: var(--bronze); }
+
+    .chapter-question {
+      margin-top: 26px;
+      padding-left: 22px;
+      border-left: 2.5px solid var(--gold);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.34;
+    }
+    .theme-light .chapter-question { border-left-color: var(--bronze); }
+
+    .chapter-epigraph {
+      margin-top: 28px;
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.5;
+      opacity: 0.85;
+      max-width: 580px;
+    }
+    .chapter-epigraph span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .theme-light .chapter-epigraph span { color: var(--bronze); }
+
+    .program-list {
+      border-top: 1px solid var(--rule-dark-soft);
+    }
+    .theme-light .program-list { border-top: 1px solid var(--rule-light); }
+    .program-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-dark-soft);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.4;
+      align-items: baseline;
+    }
+    .theme-light .program-item { border-bottom: 1px solid var(--rule-light); }
+    .program-item .p-idx {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .theme-light .program-item .p-idx { color: var(--bronze); }
+    .program-item strong { font-weight: 700; color: var(--gold-bright); }
+    .theme-light .program-item strong { color: var(--ink-light-bg); }
+
+    .chapter-pillars {
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .theme-light .chapter-pillars { border-top: 1.5px solid var(--rule-light-strong); }
+    .pillar-words {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .theme-dark .pillar-words { color: var(--gold-bright); }
+    .theme-light .pillar-words { color: var(--ink-light-bg); }
+    .pillar-sep { opacity: 0.45; }
+
+    /* ============================================================
+       SLIDE 19 — 6 DAYS FILLED WITH MEANING (3-COLUMN RHYTHM)
+       ============================================================ */
+    .s19-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 28px;
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .s19-col {
+      padding: 36px 36px 32px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s19-col:not(:first-child) {
+      padding-left: 40px;
+      border-left: 1px solid var(--rule-dark-soft);
+    }
+    .s19-stage {
+      font-size: 56px;
+      font-weight: 200;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .s19-text {
+      margin-top: 24px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.46;
+      color: var(--ink-dark-bg);
+    }
+    .s19-text strong { color: var(--gold-bright); font-weight: 700; }
+
+    /* ============================================================
+       SLIDE 20 — WHAT YOU GAIN (5-PILLAR SWISS LEDGER, LIMESTONE)
+       ============================================================ */
+    .s20-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 56px;
+      padding-top: 26px;
+      align-content: start;
+    }
+    .s20-item {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-light);
+    }
+    .s20-item.is-hero {
+      grid-column: 1 / -1;
+      padding: 22px 28px;
+      background: var(--ink-light-bg);
+      color: var(--ink-dark-bg);
+      border-top: none;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .s20-item.is-hero .s20-k { color: var(--gold-bright); font-size: 16px; font-weight: 700; letter-spacing: 0.14em; }
+    .s20-item.is-hero .s20-v { color: var(--ink-dark-bg); font-size: 21px; }
+    .s20-k {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 8px;
+    }
+    .s20-v {
+      font-size: 18.5px;
+      line-height: 1.48;
+      color: var(--ink-light-bg-2);
+    }
+
+    /* ============================================================
+       SLIDE 23, 24, 25 — PRACTICAL BLOCK (LIMESTONE, ULTRA-CLEAR)
+       ============================================================ */
+    .s23-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 24px;
+    }
+    .s23-box {
+      padding-top: 20px;
+      border-top: 1.5px solid var(--rule-light-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s23-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--bronze);
+    }
+    .s23-title {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.24;
+    }
+    .s23-desc {
+      margin-top: 12px;
+      font-size: 17.5px;
+      line-height: 1.52;
+      color: var(--ink-light-bg-2);
+    }
+    .s23-price-line {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-light);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-light-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s23-total-bar {
+      margin-top: 26px;
+      background: var(--obsidian);
+      color: var(--ink-dark-bg);
+      padding: 28px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .s23-total-label {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .s23-total-cell {
+      padding-left: 32px;
+      border-left: 1px solid var(--rule-dark);
+    }
+    .s23-total-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg-2);
+      margin-bottom: 8px;
+    }
+    .s23-total-val {
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide 24 two columns */
+    .s24-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      padding-top: 28px;
+    }
+    .s24-col-head {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bronze);
+      color: var(--bronze);
+    }
+    .s24-col-head.is-excluded {
+      border-bottom-color: var(--ink-light-bg-3);
+      color: var(--ink-light-bg-3);
+    }
+    .s24-list { margin-top: 12px; }
+    .s24-row {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      font-size: 20px;
+      line-height: 1.42;
+      align-items: baseline;
+    }
+    .s24-mark { font-family: var(--font-mono); font-weight: 600; color: var(--bronze); }
+    .s24-mark.is-no { color: var(--ink-light-bg-3); }
+
+    /* Slide 25 terms */
+    .s25-rows {
+      margin-top: 28px;
+      border-top: 1.5px solid var(--rule-light-strong);
+    }
+    .s25-row {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 48px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--rule-light);
+      align-items: baseline;
+    }
+    .s25-k {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .s25-v {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink-light-bg);
+    }
+    .s25-v strong { font-weight: 700; }
+
+    /* ============================================================
+       SLIDE 26 — CONTACTS (OBSIDIAN, HUGE MOBILE-LEGIBLE PHONE)
+       ============================================================ */
+    .s26-main {
+      margin: auto 0;
+      padding: 48px 0;
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .s26-phone {
+      font-size: 86px;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      line-height: 1.05;
+    }
+    .s26-name {
+      margin-top: 22px;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg);
+    }
+    .s26-role {
+      margin-top: 8px;
+      font-size: 20px;
+      color: var(--ink-dark-bg-2);
+    }
+    .s26-side {
+      padding-left: 44px;
+      border-left: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ============================================================
+       SLIDE 27 — PERSONAL INVITATION OF KONSTANTIN SARKISYAN
+       ============================================================ */
+    .s27-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 68px;
+      padding-top: 28px;
+      min-height: 0;
+    }
+    .s27-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s27-quote {
+      font-size: 46px;
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--gold-bright);
+    }
+    .s27-letter {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1.48;
+      color: var(--ink-dark-bg);
+      max-width: 820px;
+    }
+    .s27-letter strong { font-weight: 600; color: var(--gold-bright); }
+    .s27-sign {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-dark-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .s27-author {
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark-bg);
+    }
+
+    /* ============================================================
+       FLOATING EDITORIAL HUD (27 SLIDES COMPACT)
+       ============================================================ */
+    .deck-controls {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      justify-items: center;
+      flex: none;
+      width: 100%;
+      gap: 10px;
+      padding-top: 14px;
+    }
+    .deck-controls[hidden] { display: none; }
+    .deck-hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      max-width: 100%;
+      background: rgba(12, 11, 15, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(215, 182, 124, 0.28);
+      border-radius: 999px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+    .overview-mode .deck-hud {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      max-width: calc(100% - 24px);
+    }
+    .hud-btn {
+      background: none;
+      border: none;
+      color: var(--ink-dark-bg-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .hud-btn:hover { color: var(--gold-bright); background: rgba(215, 182, 124, 0.14); }
+    .hud-btn.is-active { color: var(--obsidian); background: var(--gold); }
+    #btnPrev, #btnNext { min-width: 36px; font-size: 16px; line-height: 1; }
+    .hud-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-bright);
+      min-width: 66px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-range {
+      width: clamp(44px, 25vw, 160px);
+      min-width: 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .hud-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(215, 182, 124, 0.25);
+    }
+    .deck-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7em;
+      min-height: 44px;
+      padding: 8px 19px;
+      border: 1px solid var(--gold-bright);
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--obsidian);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+    .deck-cta:hover { background: var(--gold-bright); }
+    .deck-cta:active { transform: scale(0.97); }
+    .deck-controls :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+    .rotation-notice {
+      display: none;
+      position: fixed;
+      inset: 0;
+      place-content: center;
+      justify-items: center;
+      gap: 20px;
+      padding: 28px;
+      background: radial-gradient(ellipse at center, var(--obsidian), var(--outer-bg) 72%);
+      text-align: center;
+    }
+    .rotation-notice svg { color: var(--gold); }
+    .rotation-notice h1 {
+      color: var(--ink-dark-bg);
+      font-size: clamp(22px, 7vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .rotation-notice p {
+      max-width: 27ch;
+      color: var(--ink-dark-bg-2);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    @media screen and (max-width: 767px) and (orientation: portrait) and (pointer: coarse) {
+      .viewport { visibility: hidden; }
+      .rotation-notice { display: grid; }
+    }
+    @media screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+      body:not(.overview-mode) .deck-controls:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding-top: 8px;
+      }
+    }
+    @media (max-width: 480px), screen and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+      .deck-hud { gap: 6px; padding: 4px 8px; }
+      .hud-btn { min-height: 44px; padding-inline: 8px; }
+      .hud-counter { min-width: 54px; font-size: 11px; }
+      .hud-range { width: clamp(40px, 15vw, 120px); }
+      .deck-cta { flex: none; padding-inline: 14px; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .hud-btn, .deck-cta { transition: none; }
+    }
+
+    /* ============================================================
+       PRINT / EXPORT TO LIGHTWEIGHT 16:9 PDF
+       ============================================================ */
+    @media print {
+      @page { size: 1600px 900px; margin: 0; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        overflow: visible !important;
+        width: 1600px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #0A090C !important;
+      }
+      .deck-controls { display: none !important; }
+      .viewport {
+        position: static !important;
+        display: block !important;
+        padding: 0 !important;
+        width: 1600px !important;
+        height: auto !important;
+      }
+      .stage-wrapper {
+        transform: none !important;
+        width: 1600px !important;
+        height: auto !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .stage-frame, .overview-mode .slide-slot { display: contents; }
+      .slide {
+        position: relative !important;
+        width: 1600px !important;
+        height: 900px !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .slide::after { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="rotation-notice" aria-labelledby="rotation-title">
+    <svg aria-hidden="true" width="56" height="48" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="8" width="18" height="32" rx="3" />
+      <path d="M28 10c10 0 18 6 20 14m-6-4 6 4 3-6M12 35h6" />
+      <rect x="29" y="29" width="23" height="13" rx="2.5" />
+    </svg>
+    <h1 id="rotation-title">Поверните телефон</h1>
+    <p>Презентация откроется в горизонтальном положении.</p>
+  </aside>
+  <div class="viewport" id="viewport">
+    <div class="stage-frame">
+    <div class="stage-wrapper" id="stage">
+
+      <!-- ========================================================
+           SLIDE 01 — МЕТИТА. СВЯЩЕННЫЙ ПУТЬ
+           ======================================================== -->
+      <section class="slide theme-dark is-active" data-slide="1">
+        <div class="bg-photo s01-bg"></div>
+        <div class="bg-scrim s01-scrim"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>АВТОРСКОЕ ПУТЕШЕСТВИЕ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">01 / 27</span>
+          </header>
+
+          <main class="s01-center">
+            <div class="s01-author-top">КОНСТАНТИН САРКИСЯН</div>
+            <h1 class="s01-title">МЕТИТА</h1>
+            <div class="s01-sub-band">
+              <span class="s01-sub-primary">СВЯЩЕННЫЙ ПУТЬ</span>
+              <span style="color: var(--ink-dark-bg-3);">/</span>
+              <span class="s01-sub-secondary">Искусство быть человеком</span>
+            </div>
+          </main>
+
+          <footer class="s01-bottom">
+            <div>
+              <div class="s01-meta-k">ОСНОВА ПРОГРАММЫ</div>
+              <div class="s01-meta-v">По следам новой книги Константина Саркисяна</div>
+            </div>
+            <div>
+              <div class="s01-meta-k">ЭКСПЕРТЫ ПУТЕШЕСТВИЯ</div>
+              <div class="s01-meta-v"><strong>Константин Саркисян</strong><span class="sep">·</span>Ольга Копылова</div>
+            </div>
+            <div class="date-badge">ЕГИПЕТ &nbsp;|&nbsp; 4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 02 — МЕТИТА — КОЛЛЕКЦИОННОЕ АВТОРСКОЕ ПУТЕШЕСТВИЕ
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="2">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · КОНЦЕПЦИЯ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">02 / 27</span>
+          </header>
+
+          <main class="s02-manifesto">
+            <div class="s02-side-col">
+              <span style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--bronze);">ФОРМАТ · 01</span>
+              <div class="s02-side-title">
+                МЕТИТА —<br/>КОЛЛЕКЦИОННОЕ<br/>АВТОРСКОЕ<br/>ПУТЕШЕСТВИЕ
+              </div>
+              <div style="margin-top:8px;">
+                <span class="date-badge" style="font-size:16px;padding:10px 18px;">4–9 АПРЕЛЯ 2027</span>
+              </div>
+            </div>
+
+            <h2 class="s02-statement">
+              Встреча <span class="hook">ЛИТЕРАТУРЫ,</span><br/>
+              <span class="hook-dark">ПСИХОЛОГИИ,</span> <span class="hook">ФИЛОСОФИИ</span><br/>
+              и&nbsp;наследия древней цивилизации.
+            </h2>
+          </main>
+
+          <div class="s02-second-beat">
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--ink-light-bg-3);">
+              ЕГИПЕТ · ПЕРВЫЙ СЕЗОН
+            </div>
+            <p class="s02-invitation">
+              <span class="hook-inline">ВПЕРВЫЕ</span> <span class="name-hero">Константин Саркисян</span> приглашает вас стать его спутниками в&nbsp;авторском путешествии.
+            </p>
+            <div class="date-badge-outline" style="font-size:15px;">КОЛИЧЕСТВО МЕСТ ОГРАНИЧЕНО</div>
+          </div>
+
+          <footer class="s02-metrics">
+            <div class="s02-metric">
+              <div class="s02-num">06</div>
+              <div>
+                <span class="s02-metric-title">ДНЕЙ</span>
+                <span class="s02-metric-sub">Египет · 4–9 апреля 2027</span>
+              </div>
+            </div>
+            <div class="s02-metric">
+              <div class="s02-num">02</div>
+              <div>
+                <span class="s02-metric-title">ЭКСПЕРТА</span>
+                <span class="s02-metric-sub">К. Саркисян и О. Копылова</span>
+              </div>
+            </div>
+            <div class="s02-metric">
+              <div class="s02-num">04</div>
+              <div>
+                <span class="s02-metric-title">ГЛАВЫ ПОЗНАНИЯ</span>
+                <span class="s02-metric-sub">Нил · Луксор · Карнак · Дендера</span>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 03 — ИСКУССТВО БЫТЬ ЧЕЛОВЕКОМ
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="3">
+        <div class="bg-photo s03-bg"></div>
+        <div class="bg-scrim s03-scrim"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ФИЛОСОФИЯ</span>
+            <span class="mid">ГЛАВНЫЙ ВОПРОС ПУТЕШЕСТВИЯ</span>
+            <span class="end">03 / 27</span>
+          </header>
+
+          <div class="s03-upper">
+            <div class="s03-epigraph">
+              <div class="s03-ep-label">ЭПИГРАФ КНИГИ «МЕТИТА»</div>
+              <div class="s03-ep-text">
+                Тьма лепила слабость…<br/>
+                Свет лепил силу…<br/>
+                Так получился человек!
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.2em;color:var(--gold);margin-bottom:14px;">ВЕЧНЫЙ ПОИСК</div>
+              <h2 class="s03-title">
+                Искусство
+                <span class="caps-hook">БЫТЬ ЧЕЛОВЕКОМ</span>
+              </h2>
+              <p class="s03-lead">
+                Тысячелетиями человек стремился постичь тайны мироздания. Изучал звёзды, возводил храмы, создавал цивилизации, искал ответы на&nbsp;вопросы жизни и&nbsp;смерти.
+              </p>
+              <p class="s03-thesis">
+                Но, познавая окружающий мир, он неизменно возвращался к&nbsp;самому сложному вопросу&nbsp;— <strong>что значит быть человеком?</strong>
+              </p>
+            </div>
+          </div>
+
+          <footer class="s03-bottom-strip">
+            <div class="s03-q-col">
+              <div class="s03-q-num">01 / СИЛА</div>
+              <div class="s03-q-body">В&nbsp;чём заключается истинная сила?</div>
+            </div>
+            <div class="s03-q-col">
+              <div class="s03-q-num">02 / МУДРОСТЬ</div>
+              <div class="s03-q-body">Что делает нас мудрыми?</div>
+            </div>
+            <div class="s03-q-col">
+              <div class="s03-q-num">03 / СЛЕД</div>
+              <div class="s03-q-body">Как научиться любить, обрести свободу и&nbsp;оставить достойный след в&nbsp;этом мире?</div>
+            </div>
+            <div class="s03-q-col is-destination">
+              <div class="s03-q-num">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+              <div class="s03-q-body">В&nbsp;апреле 2027 года мы отправимся в&nbsp;Египет, чтобы продолжить этот поиск.</div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 04 — КНИГА, С КОТОРОЙ НАЧИНАЕТСЯ ПУТЬ
+           ======================================================== -->
+      <section class="slide theme-light slide-04" data-slide="4">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ИСТОЧНИК</span>
+            <span class="mid">КНИГА ПРИТЧ КОНСТАНТИНА САРКИСЯНА</span>
+            <span class="end">04 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Книга, с&nbsp;которой <span class="hook">НАЧИНАЕТСЯ ПУТЬ</span></h2>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:22px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;">МЕТИТА</div>
+              <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--bronze);margin-top:4px;">МУДРОСТЬ ЖИЗНИ</div>
+            </div>
+          </div>
+
+          <div class="s04-body">
+            <div class="s04-pedestal">
+              <span class="s04-cross tl">+</span>
+              <span class="s04-cross tr">+</span>
+              <span class="s04-cross bl">+</span>
+              <span class="s04-cross br">+</span>
+              <div class="book-scene">
+                <div class="book-3d">
+                  <div class="book-spine"></div>
+                  <div class="book-front"></div>
+                </div>
+              </div>
+              <div class="book-floor-shadow"></div>
+            </div>
+
+            <div class="s04-right">
+              <div class="s04-cols">
+                <p class="s04-lead-block">
+                  Новая книга притч <strong>Константина Саркисяна</strong> о&nbsp;становлении человека, великой силе знаний и&nbsp;искусстве жить.
+                </p>
+                <div class="s04-para">
+                  <div class="s04-para-label">01 · ПУТЬ ГЕРОЯ</div>
+                  Через путешествие героя, его встречи с&nbsp;учителями, испытания, дружбу и&nbsp;любовь автор раскрывает фундаментальные вопросы человеческого существования.
+                </div>
+                <div class="s04-para">
+                  <div class="s04-para-label">02 · НАСЛЕДИЕ ЗНАНИЙ</div>
+                  Книга посвящена знаниям и&nbsp;учителям&nbsp;— людям, благодаря которым мудрость передаётся из&nbsp;поколения в&nbsp;поколение.
+                </div>
+              </div>
+
+              <blockquote class="s04-quote">
+                <p class="s04-quote-text">
+                  «Мир после тебя должен стать <strong>лучше</strong>, чем он был до&nbsp;тебя!»
+                </p>
+                <footer class="s04-quote-meta">
+                  <span>КОНСТАНТИН САРКИСЯН · МЕТИТА</span>
+                  <span style="font-family:var(--font-mono);font-size:12px;color:var(--bronze);">КНИГА ПРИТЧ</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 05 — ПЕРВАЯ ГЛАВА ЗА ПРЕДЕЛАМИ КНИГИ
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="5">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ПРОДОЛЖЕНИЕ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">05 / 27</span>
+          </header>
+
+          <main class="s05-main">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.22em;color:var(--gold);margin-bottom:20px;">ПЕРВАЯ ГЛАВА ЗА ПРЕДЕЛАМИ КНИГИ</div>
+              <h2 class="s05-hero">
+                У&nbsp;каждой книги есть<br/>
+                последняя страница.<br/>
+                <span class="hook">НО НЕ У КАЖДОЙ ИСТОРИИ ЕСТЬ КОНЕЦ.</span>
+              </h2>
+            </div>
+
+            <div class="s05-side">
+              <div class="date-badge" style="align-self:flex-start;">АПРЕЛЬ 2027 · ЕГИПЕТ</div>
+              <p>В&nbsp;апреле 2027 года <strong>«МЕТИТА»</strong> получит своё продолжение за&nbsp;пределами написанного.</p>
+              <p>Впервые мы отправимся в&nbsp;авторское путешествие по&nbsp;её следам&nbsp;— вместе с&nbsp;<strong>Константином Саркисяном</strong>, человеком, который её создал.</p>
+              <p style="color:var(--ink-dark-bg);font-weight:500;">И&nbsp;у&nbsp;вас есть возможность стать частью этой истории.</p>
+            </div>
+          </main>
+
+          <footer class="s05-foot">
+            <div class="s05-quote">
+              «Учитель может открыть перед учеником дверь, но пройти через неё человек должен сам.»
+              <span>ИЗ ВВЕДЕНИЯ КНИГИ «МЕТИТА»</span>
+            </div>
+            <div class="date-badge-outline">4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 06 — ЭТУ КНИГУ МОЖНО ПРОЧИТАТЬ... (TYPOGRAPHIC PAUSE)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="6">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · СВЯЩЕННЫЙ ПУТЬ</span>
+            <span class="mid">КОНСТАНТИН САРКИСЯН</span>
+            <span class="end">06 / 27</span>
+          </header>
+
+          <main class="pause-center">
+            <h2 class="pause-display">
+              Эту книгу можно прочитать.
+              <span class="gold-line">А можно стать частью её истории.</span>
+            </h2>
+          </main>
+
+          <footer class="pause-foot">
+            <div class="pause-sub">
+              Первое авторское путешествие <strong>Константина Саркисяна</strong> по&nbsp;следам книги «МЕТИТА»
+            </div>
+            <div class="date-badge">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 07 — ДВА ЭКСПЕРТА. ДВА ВЗГЛЯДА НА МИР
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="7">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ПРОВОДНИКИ</span>
+            <span class="mid">ДВА ВЗГЛЯДА НА МИР</span>
+            <span class="end">07 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Два эксперта. <span class="hook">ДВА ВЗГЛЯДА НА МИР</span></h2>
+            <div class="date-badge" style="font-size:16px;padding:10px 20px;">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+          </div>
+
+          <main class="s07-grid">
+            <!-- Lead Expert: Konstantin Sarkisyan -->
+            <article class="s07-card is-lead">
+              <div class="portrait-slot">
+                <span class="portrait-top-tag">ФОТО · 01</span>
+                <div class="portrait-cross">
+                  <div class="portrait-initials">КС</div>
+                  <div class="portrait-hint">Место под портрет</div>
+                </div>
+                <span class="portrait-bottom-tag">К. Саркисян</span>
+              </div>
+              <div class="s07-info">
+                <div>
+                  <div class="s07-role-tag">АВТОР КНИГИ И ПРОГРАММЫ</div>
+                  <h3 class="s07-name">КОНСТАНТИН<br/>САРКИСЯН</h3>
+                  <div class="s07-subtitle">Психолог, автор книги «МЕТИТА»</div>
+                  <p class="s07-desc">Познание человеческой природы, психология и&nbsp;философия жизни.</p>
+                </div>
+                <div class="s07-lead-line">Один раскрывает природу человека.</div>
+              </div>
+            </article>
+
+            <!-- Co-Expert: Olga Kopylova -->
+            <article class="s07-card">
+              <div class="portrait-slot">
+                <span class="portrait-top-tag">ФОТО · 02</span>
+                <div class="portrait-cross">
+                  <div class="portrait-initials">ОК</div>
+                  <div class="portrait-hint">Место под портрет</div>
+                </div>
+                <span class="portrait-bottom-tag">О. Копылова</span>
+              </div>
+              <div class="s07-info">
+                <div>
+                  <div class="s07-role-tag">ЭКСПЕРТ ПО ЕГИПТУ</div>
+                  <h3 class="s07-name">ОЛЬГА<br/>КОПЫЛОВА</h3>
+                  <div class="s07-subtitle">Египтолог</div>
+                  <p class="s07-desc">Познание древней цивилизации, её истории, культуры и&nbsp;мировоззрения.</p>
+                </div>
+                <div class="s07-lead-line">Другая&nbsp;— наследие цивилизации.</div>
+              </div>
+            </article>
+          </main>
+
+          <footer class="s07-bottom">
+            <p class="s07-synth">
+              Два самостоятельных эксперта, два взгляда на&nbsp;мир и&nbsp;уникальная возможность соединить их знания в&nbsp;одном путешествии.
+            </p>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 08 — КОНСТАНТИН САРКИСЯН. ЗА ПРЕДЕЛАМИ СЦЕНЫ (KEY SALES SLIDE!)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="8">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · АВТОР ПУТЕШЕСТВИЯ</span>
+            <span class="mid">КАМЕРНЫЙ ФОРМАТ</span>
+            <span class="end">08 / 27</span>
+          </header>
+
+          <main class="expert-grid">
+            <div class="portrait-slot">
+              <span class="portrait-top-tag">ПОРТРЕТ АВТОРА</span>
+              <div class="portrait-cross">
+                <div class="portrait-initials" style="font-size:108px;">КС</div>
+                <div class="portrait-hint">Фото Константина Саркисяна</div>
+              </div>
+              <span class="portrait-bottom-tag">Константин Саркисян</span>
+            </div>
+
+            <div class="expert-content">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.2em;color:var(--gold);margin-bottom:12px;">ПСИХОЛОГ · АВТОР КНИГИ «МЕТИТА»</div>
+                <h2 class="expert-name-hero">КОНСТАНТИН<br/>САРКИСЯН</h2>
+                <div class="expert-sub-hero" style="color:var(--ink-dark-bg);">За&nbsp;пределами сцены</div>
+
+                <div class="expert-list">
+                  <div class="expert-row">
+                    <span class="expert-row-num">01</span>
+                    <span class="expert-row-txt"><strong>Шесть дней в&nbsp;путешествии с&nbsp;Константином Саркисяном</strong>&nbsp;— особый формат встречи с&nbsp;автором вдали от&nbsp;привычной повседневности.</span>
+                  </div>
+                  <div class="expert-row">
+                    <span class="expert-row-num">02</span>
+                    <span class="expert-row-txt">Авторские выступления в&nbsp;камерном формате и&nbsp;живой интеллектуальный диалог.</span>
+                  </div>
+                  <div class="expert-row">
+                    <span class="expert-row-num">03</span>
+                    <span class="expert-row-txt">Возможность услышать размышления, которые выходят за&nbsp;пределы написанного в&nbsp;книге.</span>
+                  </div>
+                  <div class="expert-row">
+                    <span class="expert-row-num">04</span>
+                    <span class="expert-row-txt" style="color:var(--gold-bright);font-weight:500;">От&nbsp;знаний, полученных на&nbsp;страницах книги, к&nbsp;открытиям, прожитым лично.</span>
+                  </div>
+                </div>
+              </div>
+
+              <blockquote class="expert-quote">
+                «Настоящий учитель не&nbsp;ограничивается готовыми ответами. Он учит задавать правильные вопросы.»
+                <cite>ИЗ ВВЕДЕНИЯ КНИГИ «МЕТИТА»</cite>
+              </blockquote>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 09 — ОЛЬГА КОПЫЛОВА. ВЫ МОГЛИ БЫТЬ В ЕГИПТЕ...
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="9">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ЕГИПТОЛОГИЯ</span>
+            <span class="mid">ЧИТАТЬ ЕГИПЕТ КАК КНИГУ</span>
+            <span class="end">09 / 27</span>
+          </header>
+
+          <main class="expert-grid reversed">
+            <div class="expert-content">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.2em;color:var(--bronze);margin-bottom:12px;">ЕГИПТОЛОГ · ЭКСПЕРТ МАРШРУТА</div>
+                <h2 class="expert-name-hero" style="font-size:56px;">ОЛЬГА КОПЫЛОВА</h2>
+                <div class="expert-sub-hero" style="color:var(--bronze-deep);font-weight:500;">Вы могли быть в&nbsp;Египте. Но&nbsp;знаете&nbsp;ли вы&nbsp;его?</div>
+
+                <div class="expert-list">
+                  <div class="expert-row">
+                    <span class="expert-row-num">01</span>
+                    <span class="expert-row-txt">Что скрывается за&nbsp;символами древних храмов?</span>
+                  </div>
+                  <div class="expert-row">
+                    <span class="expert-row-num">02</span>
+                    <span class="expert-row-txt">Какими знаниями обладали египетские жрецы?</span>
+                  </div>
+                  <div class="expert-row">
+                    <span class="expert-row-num">03</span>
+                    <span class="expert-row-txt">Как древние египтяне понимали любовь, справедливость, жизнь и&nbsp;смерть?</span>
+                  </div>
+                </div>
+
+                <p style="margin-top:22px;font-size:20px;line-height:1.5;color:var(--ink-light-bg);">
+                  В&nbsp;сопровождении египтолога Ольги Копыловой мы научимся читать Египет как книгу, написанную несколько тысячелетий назад. <strong>Увидеть то, мимо чего другие проходят. Понять то, что раньше оставалось загадкой.</strong>
+                </p>
+              </div>
+
+              <blockquote class="expert-quote">
+                «Исповедь начинается не&nbsp;в&nbsp;гробнице и&nbsp;не&nbsp;перед троном Осириса. Она начинается в&nbsp;ту минуту, когда человек перестаёт прятаться от&nbsp;собственного сердца.»
+                <cite>ИЗ КНИГИ «МЕТИТА»</cite>
+              </blockquote>
+            </div>
+
+            <div class="portrait-slot">
+              <span class="portrait-top-tag">ПОРТРЕТ ЭКСПЕРТА</span>
+              <div class="portrait-cross">
+                <div class="portrait-initials" style="font-size:108px;">ОК</div>
+                <div class="portrait-hint">Фото Ольги Копыловой</div>
+              </div>
+              <span class="portrait-bottom-tag">Ольга Копылова</span>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 10 — ДВЕ ЭПОХИ. ОДИН РАЗГОВОР О ЧЕЛОВЕКЕ
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="10">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · СИНТЕЗ ФОРМАТА</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">10 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Две эпохи. <span class="hook">ОДИН РАЗГОВОР О ЧЕЛОВЕКЕ</span></h2>
+            <p style="font-size:19px;color:var(--ink-dark-bg-2);max-width:440px;text-align:right;">
+              Тысячелетия между нами. Но&nbsp;вопросы человека остаются прежними.
+            </p>
+          </div>
+
+          <main class="s10-diptych">
+            <div class="s10-half">
+              <div>
+                <div class="s10-time">ДНЁМ</div>
+                <p class="s10-copy">
+                  Познаём древнюю цивилизацию, архитектуру, символы и&nbsp;мировоззрение Египта.
+                </p>
+              </div>
+              <div>
+                <div class="s10-expert-role">ЕГИПТОЛОГ</div>
+                <div class="s10-expert-line" style="color:var(--ink-dark-bg);">С ОЛЬГОЙ КОПЫЛОВОЙ</div>
+              </div>
+            </div>
+
+            <div class="s10-half">
+              <div>
+                <div class="s10-time">ВЕЧЕРОМ</div>
+                <p class="s10-copy">
+                  Осмысливаем её наследие через современную психологию и&nbsp;философию жизни.
+                </p>
+              </div>
+              <div>
+                <div class="s10-expert-role">ПСИХОЛОГ · АВТОР КНИГИ «МЕТИТА»</div>
+                <div class="s10-expert-line" style="font-size:26px;">С КОНСТАНТИНОМ САРКИСЯНОМ</div>
+              </div>
+            </div>
+          </main>
+
+          <footer style="padding-top:20px;display:flex;align-items:center;justify-content:space-between;">
+            <p style="font-size:24px;font-weight:400;color:var(--gold-bright);">
+              От&nbsp;мудрости древних цивилизаций&nbsp;— к&nbsp;мудрости собственной жизни.
+            </p>
+            <div class="date-badge-outline">6 ДНЕЙ · 2 ЭКСПЕРТА</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 11 — ЕГИПЕТ ВНЕ СУЕТЫ (FULL-BLEED NILE)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="11">
+        <div class="bg-photo s11-bg"></div>
+        <div class="bg-scrim s11-scrim"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · АТМОСФЕРА</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">11 / 27</span>
+          </header>
+
+          <main class="s11-main">
+            <div class="date-badge" style="margin-bottom:28px;">ЕГИПЕТ · ОСОБЫЙ РИТМ</div>
+            <h2 class="h-display" style="font-size:74px;">
+              Египет <span class="hook" style="font-size:66px;">ВНЕ СУЕТЫ</span>
+            </h2>
+            <p style="margin-top:28px;font-size:26px;font-weight:400;color:var(--gold-bright);line-height:1.38;">
+              Величие древних храмов. Тишина. Атмосфера тысячелетий.
+            </p>
+            <p style="margin-top:22px;font-size:20px;line-height:1.56;color:var(--ink-dark-bg);max-width:740px;">
+              Возможность неспешно рассматривать детали, проникать в&nbsp;смыслы древних символов и&nbsp;открывать для себя то, что обычно остаётся незамеченным.
+            </p>
+            <p style="margin-top:16px;font-size:20px;line-height:1.56;color:var(--ink-dark-bg-2);max-width:740px;">
+              Почувствовать Египет в&nbsp;его особенные моменты, вдали от&nbsp;привычной туристической суеты.
+            </p>
+          </main>
+
+          <footer class="s11-triad">
+            <div class="s11-triad-item">Увидеть больше</div>
+            <div class="s11-triad-item">Услышать больше</div>
+            <div class="s11-triad-item">Почувствовать глубже</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 12 — ПРОЛОГ. НА ПОРОГЕ НЕИЗВЕСТНОГО (4 АПРЕЛЯ)
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="12">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 01 ИЗ 06</span>
+            <span class="end">12 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">4 АПРЕЛЯ 2027</span>
+              <span class="route-location-huge">· ЕГИПЕТ</span>
+            </div>
+            <span class="route-chapter-tag">ПРОЛОГ</span>
+          </div>
+
+          <main style="margin:auto 0;display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:end;">
+            <div>
+              <h2 class="chapter-title" style="font-size:66px;">
+                Пролог
+                <strong style="font-size:56px;">НА ПОРОГЕ НЕИЗВЕСТНОГО</strong>
+              </h2>
+            </div>
+            <div style="border-left:1.5px solid var(--rule-light-strong);padding-left:40px;">
+              <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--bronze);margin-bottom:14px;">ПРИБЫТИЕ И НАСТРОЙКА</div>
+              <p style="font-size:25px;font-weight:400;line-height:1.48;color:var(--ink-light-bg);">
+                Прибытие в&nbsp;Египет, размещение в&nbsp;гостинице, отдых и&nbsp;подготовка к&nbsp;началу авторского путешествия.
+              </p>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <p style="font-size:30px;font-weight:500;color:var(--ink-light-bg);">
+              Любой великий путь начинается с&nbsp;решения отправиться в&nbsp;него.
+            </p>
+            <div class="date-badge">4 АПРЕЛЯ · ПРИБЫТИЕ</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 13 — ГЛАВА I. ИСКУССТВО ВЫБИРАТЬ СВОЙ ПУТЬ (5 АПРЕЛЯ · НИЛ И ЛУКСОР)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="13">
+        <div class="bg-photo" style="background-image:url('assets/image13.webp');background-position:20% 45%;filter:contrast(1.06) brightness(0.62);"></div>
+        <div class="bg-scrim" style="background:linear-gradient(90deg, rgba(10,9,12,0.88) 0%, rgba(10,9,12,0.82) 52%, rgba(10,9,12,0.94) 100%);"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 02 ИЗ 06</span>
+            <span class="end">13 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">5 АПРЕЛЯ</span>
+              <span class="route-location-huge">· НИЛ И ЛУКСОР</span>
+            </div>
+            <span class="route-chapter-tag">ГЛАВА I</span>
+          </div>
+
+          <main class="chapter-body">
+            <div>
+              <h2 class="chapter-title">
+                Искусство
+                <strong>ВЫБИРАТЬ СВОЙ ПУТЬ</strong>
+              </h2>
+              <p class="chapter-question">
+                Куда мы идём и&nbsp;что определяет направление нашей жизни?
+              </p>
+              <div class="chapter-epigraph">
+                «Жизнь всё время ставит нас перед выбором: смотреть на&nbsp;тень или повернуться к&nbsp;свету. Этот выбор не&nbsp;делают однажды.»
+                <span>ГЛАВА XXI «ЗАВЕТ» · МЕТИТА</span>
+              </div>
+            </div>
+
+            <div class="program-list">
+              <div class="program-item"><span class="p-idx">01</span><span>Открытие авторской программы путешествия</span></div>
+              <div class="program-item"><span class="p-idx">02</span><span>Утренняя встреча с&nbsp;египтологом Ольгой Копыловой</span></div>
+              <div class="program-item"><span class="p-idx">03</span><span>Прогулка по&nbsp;Нилу</span></div>
+              <div class="program-item"><span class="p-idx">04</span><span>Посещение храмового комплекса в&nbsp;Луксоре</span></div>
+              <div class="program-item"><span class="p-idx">05</span><span><strong>Вечер с&nbsp;Константином Саркисяном</strong></span></div>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <div class="pillar-words">
+              <span>ВЫБОР</span><span class="pillar-sep">·</span>
+              <span>СВОБОДА</span><span class="pillar-sep">·</span>
+              <span>НАЧАЛО ПУТИ</span>
+            </div>
+            <div class="date-badge-outline">5 АПРЕЛЯ · ЛУКСОР</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 14 — ГЛАВА II. ИСКУССТВО ПОЗНАВАТЬ (6 АПРЕЛЯ · КАРНАК)
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="14">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 03 ИЗ 06</span>
+            <span class="end">14 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">6 АПРЕЛЯ</span>
+              <span class="route-location-huge">· КАРНАК</span>
+            </div>
+            <span class="route-chapter-tag">ГЛАВА II</span>
+          </div>
+
+          <main class="chapter-body">
+            <div>
+              <h2 class="chapter-title">
+                Искусство
+                <strong>ПОЗНАВАТЬ</strong>
+              </h2>
+              <p class="chapter-question">
+                В&nbsp;какой момент знания становятся мудростью?
+              </p>
+              <div class="chapter-epigraph">
+                «Знание, сохранённое для себя, является достижением, но знание, переданное другому, становится наследием.»
+                <span>ВВЕДЕНИЕ · МЕТИТА</span>
+              </div>
+            </div>
+
+            <div class="program-list">
+              <div class="program-item"><span class="p-idx">01</span><span>Утренняя лекция Ольги Копыловой</span></div>
+              <div class="program-item"><span class="p-idx">02</span><span>Посещение Карнакского храмового комплекса</span></div>
+              <div class="program-item"><span class="p-idx">03</span><span>Погружение в&nbsp;историю, символику и&nbsp;мировоззрение древних египтян</span></div>
+              <div class="program-item"><span class="p-idx">04</span><span><strong>Вечернее авторское выступление Константина Саркисяна</strong></span></div>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <div class="pillar-words">
+              <span>ЗНАНИЯ</span><span class="pillar-sep">·</span>
+              <span>МУДРОСТЬ</span><span class="pillar-sep">·</span>
+              <span>ВНУТРЕННЯЯ СИЛА</span>
+            </div>
+            <div class="date-badge">6 АПРЕЛЯ · КАРНАК</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 15 — ГЛАВА III. ИСКУССТВО ЛЮБИТЬ (7 АПРЕЛЯ · ДЕНДЕРА)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="15">
+        <div class="bg-photo" style="background-image:url('assets/image38.webp');background-position:50% 42%;filter:contrast(1.05) brightness(0.58);"></div>
+        <div class="bg-scrim" style="background:linear-gradient(90deg, rgba(10,9,12,0.92) 0%, rgba(10,9,12,0.82) 55%, rgba(10,9,12,0.90) 100%);"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 04 ИЗ 06</span>
+            <span class="end">15 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">7 АПРЕЛЯ</span>
+              <span class="route-location-huge">· ДЕНДЕРА · ХРАМ ХАТХОР</span>
+            </div>
+            <span class="route-chapter-tag">ГЛАВА III</span>
+          </div>
+
+          <main class="chapter-body">
+            <div>
+              <h2 class="chapter-title">
+                Искусство
+                <strong>ЛЮБИТЬ</strong>
+              </h2>
+              <p class="chapter-question">
+                Что наполняет человеческую жизнь подлинной ценностью?
+              </p>
+              <div class="chapter-epigraph">
+                «Храм в&nbsp;Иунет называется „Великий престол Хатхор“&nbsp;— богини радости, любви и&nbsp;материнства.»
+                <span>ГЛАВА V «ВЛАСТЬ ЗНАНИЙ» · МЕТИТА</span>
+              </div>
+            </div>
+
+            <div class="program-list">
+              <div class="program-item"><span class="p-idx">01</span><span>Авторская экскурсия Ольги Копыловой</span></div>
+              <div class="program-item"><span class="p-idx">02</span><span>Путешествие в&nbsp;Дендеру</span></div>
+              <div class="program-item"><span class="p-idx">03</span><span>Посещение храма Хатхор&nbsp;— богини любви, красоты, музыки и&nbsp;радости</span></div>
+              <div class="program-item"><span class="p-idx">04</span><span><strong>Вечернее выступление Константина Саркисяна</strong></span></div>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <div class="pillar-words">
+              <span>ЛЮБОВЬ</span><span class="pillar-sep">·</span>
+              <span>КРАСОТА</span><span class="pillar-sep">·</span>
+              <span>ЧЕЛОВЕЧНОСТЬ</span>
+            </div>
+            <div class="date-badge-outline">7 АПРЕЛЯ · ДЕНДЕРА</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 16 — ГЛАВА IV. ИСКУССТВО СОЗИДАТЬ (8 АПРЕЛЯ · ХАТШЕПСУТ И РАМЗЕС)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="16">
+        <div class="bg-photo" style="background-image:url('assets/image41.webp');background-position:50% 14%;filter:contrast(1.06) brightness(0.50) saturate(0.82);"></div>
+        <div class="bg-scrim" style="background:linear-gradient(180deg, rgba(10,9,12,0.82) 0%, rgba(10,9,12,0.80) 45%, rgba(10,9,12,0.95) 100%);"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 05 ИЗ 06</span>
+            <span class="end">16 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">8 АПРЕЛЯ</span>
+              <span class="route-location-huge">· НАСЛЕДИЕ ВЕЛИКИХ ПРАВИТЕЛЕЙ</span>
+            </div>
+            <span class="route-chapter-tag">ГЛАВА IV</span>
+          </div>
+
+          <main class="chapter-body">
+            <div>
+              <h2 class="chapter-title">
+                Искусство
+                <strong>СОЗИДАТЬ</strong>
+              </h2>
+              <p class="chapter-question">
+                Что останется в&nbsp;этом мире после нас?
+              </p>
+              <div class="chapter-epigraph">
+                «Семь врат ведут не&nbsp;только в&nbsp;святилище Амона: за&nbsp;каждыми из&nbsp;них она встретит часть себя.»
+                <span>ГЛАВА XVI «ВЫБОР ПУТИ» · МЕТИТА</span>
+              </div>
+            </div>
+
+            <div class="program-list">
+              <div class="program-item"><span class="p-idx">01</span><span>Утренняя встреча с&nbsp;Ольгой Копыловой</span></div>
+              <div class="program-item"><span class="p-idx">02</span><span>Посещение храма царицы Хатшепсут</span></div>
+              <div class="program-item"><span class="p-idx">03</span><span>Знакомство с&nbsp;наследием Рамзеса</span></div>
+              <div class="program-item"><span class="p-idx">04</span><span><strong>Торжественный гала-ужин · Ночь МЕТИТЫ</strong></span></div>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <div class="pillar-words">
+              <span>ПРЕДНАЗНАЧЕНИЕ</span><span class="pillar-sep">·</span>
+              <span>ОТВЕТСТВЕННОСТЬ</span><span class="pillar-sep">·</span>
+              <span>НАСЛЕДИЕ</span>
+            </div>
+            <div class="date-badge-outline">8 АПРЕЛЯ · ХАТШЕПСУТ</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 17 — НОЧЬ МЕТИТЫ. НАСЛЕДИЕ СВЕТА (8 АПРЕЛЯ · КУЛЬМИНАЦИЯ)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="17">
+        <div class="bg-photo" style="background-image:url('assets/image47.webp');background-position:50% 24%;filter:contrast(1.08) brightness(0.74);"></div>
+        <div class="bg-scrim" style="background:linear-gradient(180deg, rgba(10,9,12,0.86) 0%, rgba(10,9,12,0.52) 40%, rgba(10,9,12,0.88) 76%, #0A090C 100%);"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>КУЛЬМИНАЦИЯ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ЕГИПЕТ · 8 АПРЕЛЯ 2027</span>
+            <span class="end">17 / 27</span>
+          </header>
+
+          <main style="margin:auto 0;max-width:1180px;">
+            <div class="date-badge" style="margin-bottom:26px;">8 АПРЕЛЯ · ТОРЖЕСТВЕННАЯ КУЛЬМИНАЦИЯ</div>
+            <h2 class="h-display" style="font-size:78px;line-height:0.98;">
+              НОЧЬ МЕТИТЫ.<br/>
+              <span class="hook" style="font-size:66px;">НАСЛЕДИЕ СВЕТА</span>
+            </h2>
+
+            <div style="margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:26px;border-top:1px solid var(--rule-dark);">
+              <p style="font-size:22px;line-height:1.5;color:var(--ink-dark-bg);">
+                Особенная атмосфера Египта, изысканный ужин, живое общение и&nbsp;<strong style="color:var(--gold-bright);">заключительное обращение Константина Саркисяна.</strong>
+              </p>
+              <p style="font-size:20px;line-height:1.54;color:var(--ink-dark-bg-2);">
+                Вечер, в&nbsp;котором соединятся впечатления, открытия и&nbsp;смыслы всех прожитых дней. Вечер среди людей, с&nbsp;которыми мы разделили этот путь.
+              </p>
+            </div>
+          </main>
+
+          <footer style="padding-top:20px;border-top:1px solid var(--rule-dark-soft);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:24px;font-weight:500;color:var(--gold-bright);">
+              Некоторые воспоминания становятся частью нас навсегда.
+            </span>
+            <span style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.18em;color:var(--gold);">ГАЛА-УЖИН · 8 АПРЕЛЯ</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 18 — ЭПИЛОГ. ИСКУССТВО ПРОДОЛЖАТЬ ПУТЬ (9 АПРЕЛЯ)
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="18">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МАРШРУТ ПУТЕШЕСТВИЯ</span>
+            <span class="mid">ДЕНЬ 06 ИЗ 06</span>
+            <span class="end">18 / 27</span>
+          </header>
+
+          <div class="route-date-bar">
+            <div class="route-date-huge">
+              <span class="route-day-num">9 АПРЕЛЯ 2027</span>
+              <span class="route-location-huge">· ВОЗВРАЩЕНИЕ ДОМОЙ</span>
+            </div>
+            <span class="route-chapter-tag">ЭПИЛОГ</span>
+          </div>
+
+          <main style="margin:auto 0;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;">
+            <div>
+              <h2 class="chapter-title" style="font-size:64px;">
+                Искусство
+                <strong style="font-size:54px;">ПРОДОЛЖАТЬ ПУТЬ</strong>
+              </h2>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:24px;padding-top:6px;">
+              <p style="font-size:24px;font-weight:500;line-height:1.44;color:var(--ink-light-bg);">
+                Новые знания, впечатления, знакомства и&nbsp;открытия, которые мы увозим с&nbsp;собой.
+              </p>
+              <p style="font-size:21px;line-height:1.54;color:var(--ink-light-bg-2);">
+                Не&nbsp;просто новые впечатления, а&nbsp;новый материал для осмысления собственной жизни.
+              </p>
+            </div>
+          </main>
+
+          <footer class="chapter-pillars">
+            <div class="pillar-words" style="font-size:26px;letter-spacing:0.06em;">
+              <span>ПУТЕШЕСТВИЕ ЗАВЕРШАЕТСЯ.</span>
+              <span style="color:var(--bronze);">ПУТЬ ПОЗНАНИЯ ПРОДОЛЖАЕТСЯ.</span>
+            </div>
+            <div class="date-badge">9 АПРЕЛЯ</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 19 — ШЕСТЬ ДНЕЙ, НАПОЛНЕННЫХ СМЫСЛАМИ
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="19">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · РИТМ ДНЯ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">19 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Шесть дней, <span class="hook">НАПОЛНЕННЫХ СМЫСЛАМИ</span></h2>
+            <div class="date-badge">4–9 АПРЕЛЯ 2027</div>
+          </div>
+
+          <main class="s19-cols">
+            <div class="s19-col">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold);margin-bottom:14px;">01 / ПРОБУЖДЕНИЕ</div>
+                <div class="s19-stage">УТРО</div>
+                <p class="s19-text">В&nbsp;пространстве исторических знаний с&nbsp;<strong>Ольгой Копыловой</strong>.</p>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-dark-bg-3);">ИСТОРИЯ · КОНТЕКСТ</div>
+            </div>
+
+            <div class="s19-col">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold);margin-bottom:14px;">02 / ПОГРУЖЕНИЕ</div>
+                <div class="s19-stage">ДЕНЬ</div>
+                <p class="s19-text">Среди величайших памятников древней цивилизации&nbsp;— Луксор, Карнак, Дендера, Хатшепсут.</p>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-dark-bg-3);">ХРАМЫ · СИМВОЛЫ</div>
+            </div>
+
+            <div class="s19-col">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold);margin-bottom:14px;">03 / ОСМЫСЛЕНИЕ</div>
+                <div class="s19-stage">ВЕЧЕР</div>
+                <p class="s19-text">В&nbsp;пространстве психологии, философии и&nbsp;авторских размышлений <strong>Константина Саркисяна</strong>.</p>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold);">ДИАЛОГ · ИНСАЙТЫ</div>
+            </div>
+          </main>
+
+          <footer style="padding-top:22px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:48px;align-items:center;">
+            <p style="font-size:19px;line-height:1.5;color:var(--ink-dark-bg-2);">
+              Увиденное становится предметом размышлений. Услышанное приобретает личный смысл. Новые знания становятся поводом иначе взглянуть на&nbsp;привычные вещи.
+            </p>
+            <p style="font-size:20px;font-weight:600;line-height:1.4;color:var(--gold-bright);text-align:right;">
+              Путешествие, в&nbsp;котором каждый день расширяет границы привычного восприятия мира.
+            </p>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 20 — ЧТО ВЫ ПРИОБРЕТАЕТЕ, СТАНОВЯСЬ УЧАСТНИКОМ МЕТИТЫ
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="20">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ЦЕННОСТЬ УЧАСТИЯ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">20 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Что вы приобретаете, <span class="hook">СТАНОВЯСЬ УЧАСТНИКОМ</span></h2>
+          </div>
+
+          <main class="s20-grid">
+            <div class="s20-item is-hero">
+              <div class="s20-k">01 · ШЕСТЬ ДНЕЙ С&nbsp;КОНСТАНТИНОМ САРКИСЯНОМ</div>
+              <div class="s20-v">Редкая возможность познакомиться с&nbsp;его мировоззрением и&nbsp;философией за&nbsp;пределами привычных форматов.</div>
+            </div>
+
+            <div class="s20-item">
+              <div class="s20-k">02 · АВТОРСКАЯ ПСИХОЛОГИЧЕСКАЯ ПРОГРАММА</div>
+              <div class="s20-v">Новые знания, размышления, психологические инсайты и&nbsp;пространство для личных открытий.</div>
+            </div>
+
+            <div class="s20-item">
+              <div class="s20-k">03 · ЗНАНИЯ ДВУХ ЭКСПЕРТОВ</div>
+              <div class="s20-v">Соединение исторического наследия древней цивилизации и&nbsp;современной психологии.</div>
+            </div>
+
+            <div class="s20-item">
+              <div class="s20-k">04 · ДРУГОЙ ЕГИПЕТ</div>
+              <div class="s20-v">Глубокое знакомство с&nbsp;историей, символами и&nbsp;культурой в&nbsp;сопровождении египтолога Ольги Копыловой.</div>
+            </div>
+
+            <div class="s20-item">
+              <div class="s20-k">05 · ИНТЕЛЛЕКТУАЛЬНОЕ ОКРУЖЕНИЕ</div>
+              <div class="s20-v">Новые знакомства, содержательные разговоры и&nbsp;общение с&nbsp;единомышленниками.</div>
+            </div>
+          </main>
+
+          <footer style="padding-top:18px;border-top:1.5px solid var(--rule-light-strong);display:flex;align-items:center;justify-content:space-between;">
+            <p style="font-size:20px;font-weight:600;color:var(--ink-light-bg);">
+              Шесть дней, в&nbsp;которых путешествие, знания, общение и&nbsp;личные открытия становятся единым опытом.
+            </p>
+            <div class="date-badge" style="font-size:15px;padding:10px 18px;">4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 21 — НЕКОТОРЫЕ ИСТОРИИ СЛУЧАЮТСЯ ВПЕРВЫЕ (PAUSE #2)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="21">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ПЕРВОЕ ИЗДАНИЕ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">21 / 27</span>
+          </header>
+
+          <main class="pause-center">
+            <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.22em;color:var(--gold);margin-bottom:22px;">ПЕРВОЕ АВТОРСКОЕ ПУТЕШЕСТВИЕ КОНСТАНТИНА САРКИСЯНА</div>
+            <h2 class="pause-display">
+              Некоторые истории
+              <span class="gold-line">случаются впервые</span>
+            </h2>
+          </main>
+
+          <footer class="pause-foot">
+            <div class="pause-sub">
+              По&nbsp;следам новой книги <strong>Константина Саркисяна</strong>.<br/>
+              Впервые не&nbsp;только читатели и&nbsp;слушатели, но&nbsp;и&nbsp;<strong>спутники в&nbsp;путешествии.</strong>
+            </div>
+            <div class="date-badge">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 22 — НЕ ВСЕ ГЛАВЫ ЭТОЙ ИСТОРИИ МЫ РАСКРОЕМ ЗАРАНЕЕ
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="22">
+        <div class="bg-photo" style="background-image:url('assets/image42.webp');background-position:75% 32%;filter:contrast(1.06) brightness(0.70);"></div>
+        <div class="bg-scrim" style="background:linear-gradient(90deg, rgba(10,9,12,0.96) 0%, rgba(10,9,12,0.88) 46%, rgba(10,9,12,0.28) 84%, rgba(10,9,12,0.55) 100%);"></div>
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ОСОБЫЕ ДЕТАЛИ</span>
+            <span class="mid">ДЛЯ УЧАСТНИКОВ ПЕРВОГО ПУТЕШЕСТВИЯ</span>
+            <span class="end">22 / 27</span>
+          </header>
+
+          <main style="margin:auto 0;max-width:780px;">
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.22em;color:var(--gold);margin-bottom:20px;">ЗАКРЫТАЯ ГЛАВА</div>
+            <h2 class="h-display" style="font-size:64px;line-height:1.03;">
+              Не&nbsp;все главы этой истории<br/>
+              <span class="hook" style="font-size:56px;">МЫ РАСКРОЕМ ЗАРАНЕЕ</span>
+            </h2>
+            <p style="margin-top:32px;font-size:23px;line-height:1.5;color:var(--ink-dark-bg);">
+              Для участников первого путешествия МЕТИТЫ мы готовим особенные сюрпризы.
+            </p>
+            <p style="margin-top:18px;font-size:20px;line-height:1.56;color:var(--ink-dark-bg-2);max-width:680px;">
+              То, что станет личным напоминанием о&nbsp;пройденном пути и&nbsp;сохранит частицу этой истории.
+            </p>
+          </main>
+
+          <footer style="padding-top:20px;border-top:1px solid var(--rule-dark);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:24px;font-weight:500;color:var(--gold-bright);">Некоторые открытия должны оставаться неожиданными.</span>
+            <div class="date-badge-outline">4–9 АПРЕЛЯ 2027</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 23 — СТОИМОСТЬ И СОСТАВЛЯЮЩИЕ ПУТЕШЕСТВИЯ
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="23">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · УСЛОВИЯ УЧАСТИЯ</span>
+            <span class="mid">КОЛЛЕКЦИОННОЕ АВТОРСКОЕ ПУТЕШЕСТВИЕ</span>
+            <span class="end">23 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Стоимость и&nbsp;<span class="hook">СОСТАВЛЯЮЩИЕ</span></h2>
+            <div class="date-badge">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+          </div>
+
+          <main class="s23-cols">
+            <div class="s23-box">
+              <div>
+                <div class="s23-num">01 / ПРОЖИВАНИЕ</div>
+                <h3 class="s23-title">5 ночей в&nbsp;отеле</h3>
+                <p class="s23-desc">Комфортное размещение на&nbsp;всё время путешествия в&nbsp;Египте (4–9 апреля 2027).</p>
+              </div>
+              <div class="s23-price-line">
+                <span>Одноместное&nbsp;— <span class="edit-slot">… €</span></span>
+                <span>Двухместное&nbsp;— <span class="edit-slot">… €</span></span>
+              </div>
+            </div>
+
+            <div class="s23-box">
+              <div>
+                <div class="s23-num">02 / КУЛЬТУРНАЯ ПРОГРАММА</div>
+                <h3 class="s23-title">Храмы и&nbsp;логистика</h3>
+                <p class="s23-desc">Посещение храмовых комплексов, входные билеты, экскурсионная программа, транспортное сопровождение и&nbsp;организационное обеспечение маршрута.</p>
+              </div>
+              <div class="s23-price-line">
+                <span>Стоимость блока&nbsp;— <span class="edit-slot">… €</span></span>
+              </div>
+            </div>
+
+            <div class="s23-box">
+              <div>
+                <div class="s23-num">03 / АВТОРСКАЯ ПРОГРАММА</div>
+                <h3 class="s23-title">Экспертное сопровождение</h3>
+                <p class="s23-desc">Шесть дней путешествия с&nbsp;<strong>Константином Саркисяном</strong> и&nbsp;Ольгой Копыловой: авторские выступления, лекции, практики, интеллектуальные диалоги.</p>
+              </div>
+              <div class="s23-price-line">
+                <span>Стоимость блока&nbsp;— <span class="edit-slot">… €</span></span>
+              </div>
+            </div>
+          </main>
+
+          <footer class="s23-total-bar">
+            <div>
+              <div class="s23-total-label">ИТОГОВАЯ СТОИМОСТЬ<br/>ПУТЕШЕСТВИЯ</div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-dark-bg-2);margin-top:6px;">4–9 АПРЕЛЯ 2027 · ЕГИПЕТ</div>
+            </div>
+            <div class="s23-total-cell">
+              <div class="s23-total-sub">ОДНОМЕСТНОЕ РАЗМЕЩЕНИЕ</div>
+              <div class="s23-total-val"><span class="edit-slot-dark">… €</span></div>
+            </div>
+            <div class="s23-total-cell">
+              <div class="s23-total-sub">ДВУХМЕСТНОЕ РАЗМЕЩЕНИЕ</div>
+              <div class="s23-total-val"><span class="edit-slot-dark">… €</span></div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 24 — ЧТО ВХОДИТ В СТОИМОСТЬ ПУТЕШЕСТВИЯ
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="24">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ДЕТАЛИ ПРОГРАММЫ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">24 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Что входит <span class="hook">В СТОИМОСТЬ</span></h2>
+            <div class="date-badge-outline">6 ДНЕЙ · 5 НОЧЕЙ</div>
+          </div>
+
+          <main class="s24-grid">
+            <div>
+              <div class="s24-col-head">ВКЛЮЧЕНО</div>
+              <div class="s24-list">
+                <div class="s24-row"><span class="s24-mark">+</span><span>Сопровождение во&nbsp;время всей поездки</span></div>
+                <div class="s24-row"><span class="s24-mark">+</span><span>Экскурсии, указанные в&nbsp;маршруте</span></div>
+                <div class="s24-row"><span class="s24-mark">+</span><span>Билеты во&nbsp;все храмовые комплексы программы</span></div>
+                <div class="s24-row"><span class="s24-mark">+</span><span>Налоги и&nbsp;сборы</span></div>
+                <div class="s24-row"><span class="s24-mark">+</span><span>Проживание согласно выбранному варианту</span></div>
+                <div class="s24-row"><span class="s24-mark">+</span><span>Организация путешествия и&nbsp;авторская программа</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="s24-col-head is-excluded">НЕ ВКЛЮЧЕНО (ДОПОЛНИТЕЛЬНО)</div>
+              <div class="s24-list">
+                <div class="s24-row"><span class="s24-mark is-no">—</span><span>Международный перелёт</span></div>
+                <div class="s24-row"><span class="s24-mark is-no">—</span><span>Трансфер аэропорт&nbsp;— гостиница&nbsp;— аэропорт (обсуждается отдельно)</span></div>
+                <div class="s24-row"><span class="s24-mark is-no">—</span><span>Туристическая страховка</span></div>
+                <div class="s24-row"><span class="s24-mark is-no">—</span><span>Дополнительные услуги</span></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 25 — УСЛОВИЯ ОПЛАТЫ И БРОНИРОВАНИЯ
+           ======================================================== -->
+      <section class="slide theme-light" data-slide="25">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · РЕГЛАМЕНТ</span>
+            <span class="mid">БРОНИРОВАНИЕ МЕСТА</span>
+            <span class="end">25 / 27</span>
+          </header>
+
+          <div class="band-header">
+            <h2 class="h-display">Условия оплаты <span class="hook">И БРОНИРОВАНИЯ</span></h2>
+            <div class="date-badge-outline">КОЛИЧЕСТВО МЕСТ ОГРАНИЧЕНО</div>
+          </div>
+
+          <main class="s25-rows">
+            <div class="s25-row">
+              <div class="s25-k">ДАТЫ И МЕСТО</div>
+              <div class="s25-v"><strong>Египет · 4–9 апреля 2027</strong> (6 дней / 5 ночей)</div>
+            </div>
+            <div class="s25-row">
+              <div class="s25-k">УСЛОВИЯ БРОНИРОВАНИЯ</div>
+              <div class="s25-v"><span class="edit-slot">Уточняются перед отправкой (размер депозита, фиксация места)</span></div>
+            </div>
+            <div class="s25-row">
+              <div class="s25-k">УСЛОВИЯ ОПЛАТЫ</div>
+              <div class="s25-v"><span class="edit-slot">Уточняются перед отправкой (график и способ оплаты)</span></div>
+            </div>
+          </main>
+
+          <footer style="padding-top:20px;display:flex;align-items:center;justify-content:space-between;">
+            <p style="font-size:21px;font-weight:600;color:var(--ink-light-bg);">
+              Камерная группа&nbsp;— количество мест ограничено.
+            </p>
+            <div class="date-badge">4–9 АПРЕЛЯ 2027 · ЕГИПЕТ</div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 26 — КОНТАКТЫ ОРГАНИЗАТОРА (HUGE MOBILE PHONE!)
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="26">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · СВЯЗЬ И БРОНИРОВАНИЕ</span>
+            <span class="mid">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</span>
+            <span class="end">26 / 27</span>
+          </header>
+
+          <main class="s26-main">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.22em;color:var(--gold);margin-bottom:20px;">КОНТАКТЫ ОРГАНИЗАТОРА</div>
+              <a class="s26-phone" href="tel:+79161161221">+7 916 116 12 21</a>
+              <div class="s26-name">ТАМАРА</div>
+              <div class="s26-role">Организация поездки, детали маршрута и&nbsp;бронирование мест</div>
+            </div>
+
+            <div class="s26-side">
+              <div class="date-badge" style="align-self:flex-start;">4–9 АПРЕЛЯ 2027</div>
+              <div style="font-size:24px;font-weight:600;color:var(--ink-dark-bg);">ЕГИПЕТ · МЕТИТА</div>
+              <p style="font-size:18px;line-height:1.5;color:var(--ink-dark-bg-2);">
+                Первое авторское путешествие <strong style="color:var(--gold-bright);">Константина Саркисяна</strong>. Напишите или позвоните, чтобы забронировать участие.
+              </p>
+            </div>
+          </main>
+
+          <footer style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--ink-dark-bg-3);">
+            <span>КОЛИЧЕСТВО МЕСТ ОГРАНИЧЕНО</span>
+            <span style="color:var(--gold);">МЕТИТА · СВЯЩЕННЫЙ ПУТЬ</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SLIDE 27 — ЛИЧНОЕ ПРИГЛАШЕНИЕ КОНСТАНТИНА САРКИСЯНА
+           ======================================================== -->
+      <section class="slide theme-dark" data-slide="27">
+        <div class="slide-pad">
+          <header class="sys-topbar">
+            <span>МЕТИТА · ФИНАЛЬНОЕ СЛОВО</span>
+            <span class="mid">ЛИЧНОЕ ПРИГЛАШЕНИЕ АВТОРА</span>
+            <span class="end">27 / 27</span>
+          </header>
+
+          <main class="s27-grid">
+            <div class="portrait-slot">
+              <span class="portrait-top-tag">ПОРТРЕТ АВТОРА</span>
+              <div class="portrait-cross">
+                <div class="portrait-initials" style="font-size:108px;">КС</div>
+                <div class="portrait-hint">Фото Константина Саркисяна</div>
+              </div>
+              <span class="portrait-bottom-tag">Константин Саркисян</span>
+            </div>
+
+            <div class="s27-right">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.22em;color:var(--gold);margin-bottom:18px;">ЛИЧНОЕ ПРИГЛАШЕНИЕ</div>
+                <blockquote class="s27-quote">
+                  «Мир после тебя должен стать лучше, чем он был до&nbsp;тебя!»
+                </blockquote>
+
+                <div class="s27-letter">
+                  <p>Мне хочется разделить это путешествие с&nbsp;людьми, которым интересно познавать мир, понимать человека и&nbsp;учиться искусству жить.</p>
+                  <p><strong>Приглашаю вас пройти этот путь вместе со&nbsp;мной.</strong></p>
+                </div>
+              </div>
+
+              <footer class="s27-sign">
+                <div>
+                  <div class="s27-author">КОНСТАНТИН САРКИСЯН</div>
+                  <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.18em;color:var(--gold);margin-top:6px;">АВТОР КНИГИ «МЕТИТА»</div>
+                </div>
+                <div class="date-badge">ЕГИПЕТ · 4–9 АПРЕЛЯ 2027</div>
+              </footer>
+            </div>
+          </main>
+        </div>
+      </section>
+
+    </div>
+    </div>
+
+    <div class="deck-controls" id="deckControls">
+      <nav class="deck-hud" aria-label="Навигация по 27 слайдам">
+        <button class="hud-btn" id="btnPrev" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд (←)">←</button>
+        <span class="hud-counter" id="hudCounter" aria-live="polite">01 / 27</span>
+        <input class="hud-range" id="hudRange" type="range" min="1" max="27" value="1" aria-label="Номер слайда" />
+        <button class="hud-btn" id="btnNext" type="button" aria-label="Следующий слайд" title="Следующий слайд (→)">→</button>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <button class="hud-btn" id="btnOverview" type="button" title="Сменить режим просмотра (G)">Все 27</button>
+      </nav>
+      <a class="deck-cta" href="tel:+79161161221" aria-label="Узнать подробности — позвонить Тамаре">Узнать подробности <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SLIDE_W = 1600;
+      const SLIDE_H = 900;
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+      const controls = document.getElementById('deckControls');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const hudCounter = document.getElementById('hudCounter');
+      const hudRange = document.getElementById('hudRange');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnOverview = document.getElementById('btnOverview');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const styles = getComputedStyle(stage);
+      const slideMotion = {
+        duration: parseFloat(styles.getPropertyValue('--slide-duration')),
+        easing: styles.getPropertyValue('--slide-easing').trim(),
+      };
+      const params = new URLSearchParams(window.location.search);
+
+      let current = 0;
+      let isOverview = false;
+      let animations = [];
+      let touchStart = null;
+
+      function fitStage() {
+        const edges = getComputedStyle(viewport);
+        const availableWidth = viewport.clientWidth - parseFloat(edges.paddingLeft) - parseFloat(edges.paddingRight);
+        if (isOverview) {
+          stage.style.transform = '';
+          const scale = Math.min(SLIDE_W, availableWidth, 1280) / SLIDE_W;
+          document.querySelectorAll('.slide-slot').forEach((slot) => {
+            slot.style.width = `${Math.round(SLIDE_W * scale)}px`;
+            slot.style.height = `${Math.round(SLIDE_H * scale)}px`;
+            const s = slot.querySelector('.slide');
+            if (s) {
+              s.style.transform = `scale(${scale})`;
+              s.style.transformOrigin = 'top left';
+            }
+          });
+          return;
+        }
+        const availableHeight = viewport.clientHeight - controls.offsetHeight - parseFloat(edges.paddingTop) - parseFloat(edges.paddingBottom);
+        const scale = Math.max(0, Math.min(1, availableWidth / SLIDE_W, availableHeight / SLIDE_H));
+        viewport.style.setProperty('--visible-slide-width', `${SLIDE_W * scale}px`);
+        stage.style.transform = `scale(${scale})`;
+      }
+
+      function showSelection() {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === current);
+          slide.inert = !isOverview && i !== current;
+        });
+        hudCounter.textContent = `${String(current + 1).padStart(2, '0')} / ${slides.length}`;
+        hudRange.value = String(current + 1);
+      }
+
+      function goTo(index, { animate = true } = {}) {
+        const direction = Math.sign(index - current);
+        const previous = slides[current];
+        current = (index + slides.length) % slides.length;
+        const next = slides[current];
+        showSelection();
+        if (isOverview) {
+          next.closest('.slide-slot').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+        } else if (previous !== next) {
+          animations.forEach(animation => animation.cancel());
+          animations = animate && !reducedMotion.matches ? [
+            previous.animate([{ transform: 'none' }, { transform: `translateX(${-direction * 2.5}%)` }], slideMotion),
+            next.animate([{ transform: `translateX(${direction * 2.5}%)` }, { transform: 'none' }], slideMotion),
+          ] : [];
+        }
+      }
+
+      function toggleOverview() {
+        animations.forEach(animation => animation.cancel());
+        animations = [];
+        isOverview = !isOverview;
+        document.body.classList.toggle('overview-mode', isOverview);
+        btnOverview.classList.toggle('is-active', isOverview);
+        btnOverview.setAttribute('aria-pressed', String(isOverview));
+        btnOverview.textContent = isOverview ? 'Показ' : 'Все 27';
+
+        if (isOverview) {
+          slides.forEach((s) => {
+            if (!s.parentElement.classList.contains('slide-slot')) {
+              const slot = document.createElement('div');
+              slot.className = 'slide-slot';
+              s.parentNode.insertBefore(slot, s);
+              slot.appendChild(s);
+            }
+          });
+        } else {
+          document.querySelectorAll('.slide-slot').forEach((slot) => {
+            const s = slot.querySelector('.slide');
+            if (s) {
+              s.style.transform = '';
+              s.style.transformOrigin = '';
+              stage.appendChild(s);
+            }
+            slot.remove();
+          });
+        }
+        showSelection();
+        fitStage();
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnOverview.addEventListener('click', toggleOverview);
+      hudRange.addEventListener('input', (e) => goTo(Number(e.target.value) - 1));
+
+      stage.addEventListener('touchstart', (event) => {
+        touchStart = !isOverview && event.touches.length === 1 && !event.target.closest('a, button')
+          ? event.touches[0]
+          : null;
+      }, { passive: true });
+      stage.addEventListener('touchcancel', () => { touchStart = null; });
+      stage.addEventListener('touchend', (event) => {
+        if (!touchStart) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStart.clientX;
+        const dy = touch.clientY - touchStart.clientY;
+        touchStart = null;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+          goTo(current + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target === hudRange) return;
+        const isSpaceShortcut = e.key === ' ' && !e.target.closest?.('button, a');
+        if (!isOverview && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || isSpaceShortcut)) {
+          e.preventDefault();
+          goTo(current + (e.key === 'ArrowLeft' ? -1 : 1));
+        } else if (e.key.toLowerCase() === 'g' && !e.repeat) {
+          toggleOverview();
+        }
+      });
+
+      if (params.get('hud') === '0') {
+        controls.hidden = true;
+      }
+      showSelection();
+      if (params.get('mode') === 'overview') {
+        toggleOverview();
+      } else {
+        const requested = Number(params.get('slide'));
+        if (Number.isInteger(requested) && requested > 0) {
+          goTo(Math.min(requested, slides.length) - 1, { animate: false });
+        }
+      }
+
+      window.addEventListener('resize', fitStage);
+      fitStage();
+      document.fonts.ready.then(fitStage);
+    })();
+  </script>
+</body>
+</html>
