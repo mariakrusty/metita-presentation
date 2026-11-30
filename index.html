@@ -207,8 +207,9 @@
       --slide-h: 900px;
       --pad-x: 80px;
       --pad-y: 50px;
-      --slide-duration: 450ms;
       --slide-easing: cubic-bezier(0.22, 1, 0.36, 1);
+      --page-turn-duration: 620ms;
+      --page-turn-easing: cubic-bezier(0.4, 0, 0.26, 1);
     }
 
     *, *::before, *::after {
@@ -309,12 +310,33 @@
       overflow: hidden;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--slide-duration) var(--slide-easing);
     }
     .slide.is-active {
       opacity: 1;
       pointer-events: auto;
       z-index: 2;
+    }
+    .slide.is-turn-base { opacity: 1; z-index: 1; }
+    .slide.is-turning {
+      opacity: 1;
+      z-index: 3;
+      pointer-events: none;
+      transform-origin: left center;
+      backface-visibility: hidden;
+    }
+    .page-turn-shadow {
+      position: absolute;
+      inset: 0;
+      z-index: 31;
+      pointer-events: none;
+    }
+    .page-turn-shadow.sheet-shadow {
+      background: linear-gradient(90deg, #0006, transparent 24%, #0005 80%, #000a);
+      box-shadow: inset -3px 0 #e9d7b0b3;
+    }
+    .page-turn-shadow.base-shadow {
+      background: linear-gradient(90deg, #000a, #0005 38%, transparent 85%);
+      transform-origin: left center;
     }
     .slide::after {
       content: '';
@@ -1951,7 +1973,7 @@
       .deck-cta { flex: none; padding-inline: 14px; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .slide, .hud-btn, .deck-cta, .book-render { transition: none; }
+      .hud-btn, .deck-cta, .book-render { transition: none; }
     }
 
     /* ============================================================
@@ -2000,6 +2022,7 @@
       }
       .slide:last-child { page-break-after: auto; break-after: auto; }
       .slide::after { display: none !important; }
+      .page-turn-shadow { display: none !important; }
     }
   </style>
 </head>
@@ -3356,15 +3379,16 @@
       const btnOverview = document.getElementById('btnOverview');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const styles = getComputedStyle(stage);
-      const slideMotion = {
-        duration: parseFloat(styles.getPropertyValue('--slide-duration')),
-        easing: styles.getPropertyValue('--slide-easing').trim(),
+      const pageTurnTiming = {
+        duration: parseFloat(styles.getPropertyValue('--page-turn-duration')),
+        easing: styles.getPropertyValue('--page-turn-easing').trim(),
+        fill: 'both',
       };
       const params = new URLSearchParams(window.location.search);
 
       let current = 0;
       let isOverview = false;
-      let animations = [];
+      let activeTurn = null;
       let touchStart = null;
 
       function fitStage() {
@@ -3399,9 +3423,48 @@
         hudRange.value = String(current + 1);
       }
 
+      function finishPageTurn() {
+        if (!activeTurn) return;
+        const { sheet, base, shadows, animations } = activeTurn;
+        activeTurn = null;
+        animations[0].onfinish = null;
+        animations.forEach(animation => animation.cancel());
+        shadows.forEach(shadow => shadow.remove());
+        sheet.classList.remove('is-turning');
+        base.classList.remove('is-turn-base');
+      }
+
+      function turnPage(previous, next, forward) {
+        const [sheet, base] = forward ? [previous, next] : [next, previous];
+        sheet.classList.add('is-turning');
+        base.classList.add('is-turn-base');
+        const sheetShadow = document.createElement('div');
+        sheetShadow.className = 'page-turn-shadow sheet-shadow';
+        sheet.append(sheetShadow);
+        const baseShadow = document.createElement('div');
+        baseShadow.className = 'page-turn-shadow base-shadow';
+        base.append(baseShadow);
+
+        const timing = { ...pageTurnTiming, direction: forward ? 'normal' : 'reverse' };
+        const animations = [
+          sheet.animate([
+            { transform: 'perspective(2400px) rotateY(0deg)' },
+            { transform: 'perspective(2400px) rotateY(-92deg)' },
+          ], timing),
+          sheetShadow.animate([{ opacity: 0 }, { opacity: 0.9 }], timing),
+          baseShadow.animate([
+            { opacity: 0.7, transform: 'scaleX(1)' },
+            { opacity: 0, transform: 'scaleX(0.12)' },
+          ], timing),
+        ];
+        activeTurn = { sheet, base, shadows: [sheetShadow, baseShadow], animations };
+        animations[0].onfinish = finishPageTurn;
+      }
+
       function goTo(index, { animate = true } = {}) {
-        const direction = Math.sign(index - current);
         const previous = slides[current];
+        const forward = index > current;
+        finishPageTurn();
         current = (index + slides.length) % slides.length;
         const next = slides[current];
         const photo = next.querySelector('.bg-photo');
@@ -3409,18 +3472,13 @@
         showSelection();
         if (isOverview) {
           next.closest('.slide-slot').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
-        } else if (previous !== next) {
-          animations.forEach(animation => animation.cancel());
-          animations = animate && !reducedMotion.matches ? [
-            previous.animate([{ transform: 'none' }, { transform: `translateX(${-direction * 2.5}%)` }], slideMotion),
-            next.animate([{ transform: `translateX(${direction * 2.5}%)` }, { transform: 'none' }], slideMotion),
-          ] : [];
+        } else if (previous !== next && animate && !reducedMotion.matches) {
+          turnPage(previous, next, forward);
         }
       }
 
       function toggleOverview() {
-        animations.forEach(animation => animation.cancel());
-        animations = [];
+        finishPageTurn();
         isOverview = !isOverview;
         document.body.classList.toggle('overview-mode', isOverview);
         btnOverview.classList.toggle('is-active', isOverview);
@@ -3454,7 +3512,8 @@
       btnPrev.addEventListener('click', () => goTo(current - 1));
       btnNext.addEventListener('click', () => goTo(current + 1));
       btnOverview.addEventListener('click', toggleOverview);
-      hudRange.addEventListener('input', (e) => goTo(Number(e.target.value) - 1));
+      hudRange.addEventListener('input', (e) => goTo(Number(e.target.value) - 1, { animate: false }));
+      reducedMotion.addEventListener('change', finishPageTurn);
 
       stage.addEventListener('touchstart', (event) => {
         touchStart = !isOverview && event.touches.length === 1 && !event.target.closest('a, button')
